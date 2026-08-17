@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Calculator orientativ pentru achiziția unui apartament cu plata eșalonată." />
+    <title>Calculator rate apartament</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <div class="brand"><span class="brand-mark">R</span><span>Rezidențial</span></div>
+        <div class="hero-copy">
+          <p class="eyebrow">Planificare financiară</p>
+          <h1>Calculează plata<br /><em>în ritmul tău.</em></h1>
+          <p class="intro">O estimare clară a costului și a ratelor descrescătoare pentru apartamentul ales.</p>
+        </div>
+        <div class="hero-badge"><strong>1–3</strong><span>ani</span></div>
+      </header>
+
+      <section class="calculator-card" aria-labelledby="calculator-title">
+        <div class="form-panel">
+          <p class="section-index">01 / DATELE TALE</p>
+          <h2 id="calculator-title">Configurează oferta</h2>
+          <form id="calculator-form" novalidate>
+            <label>Valoarea apartamentului fără TVA
+              <span class="input-wrap"><input id="price" type="number" min="1" step="100" value="100000" required /><span>EUR</span></span>
+            </label>
+            <label>Avans
+              <span class="input-wrap"><input id="advance" type="number" min="0" step="100" value="20000" required /><span>EUR</span></span>
+            </label>
+            <fieldset>
+              <legend>Perioada de plată</legend>
+              <div class="period-options">
+                <label><input type="radio" name="years" value="1" /><span>1 an</span></label>
+                <label><input type="radio" name="years" value="2" checked /><span>2 ani</span></label>
+                <label><input type="radio" name="years" value="3" /><span>3 ani</span></label>
+              </div>
+            </fieldset>
+            <p id="form-error" class="error" role="alert" aria-live="polite"></p>
+            <button type="submit">Calculează oferta <span>→</span></button>
+          </form>
+          <p class="formula-note">Costul pentru plata eșalonată este de 17% pe an și se aplică lunar la soldul fără TVA rămas. TVA: 21%.</p>
+        </div>
+
+        <div id="results" class="results-panel" aria-live="polite">
+          <p class="section-index light">02 / ESTIMARE</p>
+          <h2>Rezumatul plății</h2>
+          <div class="result-primary">
+            <span>Prima rată lunară</span>
+            <strong id="first-payment">—</strong>
+            <small>Ratele scad în fiecare lună</small>
+          </div>
+          <dl class="summary-grid">
+            <div><dt>Valoare inițială fără TVA</dt><dd id="base-price">—</dd></div>
+            <div><dt>TVA aferent valorii inițiale</dt><dd id="vat-base">—</dd></div>
+            <div><dt>Valoare inițială cu TVA</dt><dd id="price-vat">—</dd></div>
+            <div><dt>Cost total eșalonare</dt><dd id="financing-cost">—</dd></div>
+            <div><dt>Valoare finală fără TVA</dt><dd id="sale-net">—</dd></div>
+            <div><dt>Valoare finală cu TVA</dt><dd id="sale-gross">—</dd></div>
+            <div><dt>Ultima rată</dt><dd id="last-payment">—</dd></div>
+            <div><dt>Total rate după avans</dt><dd id="installments-total">—</dd></div>
+          </dl>
+          <div class="results-actions">
+            <button id="print-button" type="button" class="secondary">Printează desfășurătorul</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="schedule-section" class="schedule-section">
+        <div class="schedule-heading">
+          <div><p class="section-index">03 / DESFĂȘURĂTOR</p><h2>Planul ratelor</h2></div>
+          <p id="schedule-meta"></p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Luna</th><th>Sold inițial fără TVA</th><th>Principal</th><th>Cost eșalonare</th><th>TVA</th><th>Rata totală</th><th>Sold final</th></tr></thead>
+            <tbody id="schedule-body"></tbody>
+          </table>
+        </div>
+        <p class="legal-note">Calcul orientativ. Valorile finale și condițiile contractuale trebuie confirmate în documentele de vânzare și în planul de plată.</p>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
